@@ -50,9 +50,26 @@ full_pipeline=ColumnTransformer([
 housing_final=full_pipeline.fit_transform(housing)
 # print(housing_final)
 
+
+# linear Regression 
 lin_reg=LinearRegression()
 lin_reg.fit(housing_final,housing_labels)
 lin_pre=lin_reg.predict(housing_final)
 # print(lin_pre[:5])
 lin_rmse=root_mean_squared_error(housing_labels,lin_pre)
-print(lin_rmse)
+print(f"The root mean square error from linear regression model {lin_rmse}")
+
+
+# DecisionTreeRegressor
+DecisionTree_reg=DecisionTreeRegressor()
+DecisionTree_reg.fit(housing_final,housing_labels)
+DecisionTree_pre=DecisionTree_reg.predict(housing_final)
+# print(DecisionTree_pre[:5])
+DecisionTree_rmse=root_mean_squared_error(housing_labels,DecisionTree_pre)
+print(f"The root mean square error from decisiontree regression model {DecisionTree_rmse}")
+
+
+
+
+
+

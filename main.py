@@ -5,12 +5,16 @@ from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import StandardScaler,OneHotEncoder
 import pandas as pd
 import numpy as np
+from sklearn.linear_model import LinearRegression
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import root_mean_squared_error
 
 # load
 df=pd.read_csv("housing.csv")
 # split
 df["income_cat"]=pd.cut(df["median_income"],bins=[0,1.5,3.0,4.5,6.0,np.inf],labels=[1,2,3,4,5])
-split=StratifiedShuffleSplit(n_splits=2,test_size=0.2,random_state=42)
+split=StratifiedShuffleSplit(n_splits=1,test_size=0.2,random_state=42)
 for train_index,test_index in split.split(df,df["income_cat"]):
     start_train=df.loc[train_index].drop("income_cat",axis=1)
     start_test=df.loc[test_index].drop("income_cat",axis=1)
@@ -19,8 +23,8 @@ housing=start_train.copy()
 
 housing_labels=housing["median_house_value"]
 housing=housing.drop("median_house_value",axis=1)
-
-# print(housing,housing_labels)
+# print(housing)
+# print(housing_labels)
 
 num_att=housing.drop("ocean_proximity",axis=1).columns.tolist()
 # print(num_att)
@@ -44,4 +48,11 @@ full_pipeline=ColumnTransformer([
 ])
 
 housing_final=full_pipeline.fit_transform(housing)
-print(housing_final)
+# print(housing_final)
+
+lin_reg=LinearRegression()
+lin_reg.fit(housing_final,housing_labels)
+lin_pre=lin_reg.predict(housing_final)
+# print(lin_pre[:5])
+lin_rmse=root_mean_squared_error(housing_labels,lin_pre)
+print(lin_rmse)

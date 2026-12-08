@@ -69,7 +69,13 @@ DecisionTree_rmse=root_mean_squared_error(housing_labels,DecisionTree_pre)
 print(f"The root mean square error from decisiontree regression model {DecisionTree_rmse}")
 
 
-
+# RandomForestRegressor
+RandonForest_reg=RandomForestRegressor()
+RandonForest_reg.fit(housing_final,housing_labels)
+RandonForest_pre=RandonForest_reg.predict(housing_final)
+# print(RandonForest_pre[:5])
+RandonForest_rmse=root_mean_squared_error(housing_labels,RandonForest_pre)
+print(f"The root mean square error from RandonForest regression model {RandonForest_rmse}")
 
 
 

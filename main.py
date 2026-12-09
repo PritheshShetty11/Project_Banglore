@@ -9,6 +9,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import root_mean_squared_error
+from sklearn.model_selection import cross_val_score
 
 # load
 df=pd.read_csv("housing.csv")
@@ -51,31 +52,42 @@ housing_final=full_pipeline.fit_transform(housing)
 # print(housing_final)
 
 
-# linear Regression 
-lin_reg=LinearRegression()
-lin_reg.fit(housing_final,housing_labels)
-lin_pre=lin_reg.predict(housing_final)
-# print(lin_pre[:5])
-lin_rmse=root_mean_squared_error(housing_labels,lin_pre)
-print(f"The root mean square error from linear regression model {lin_rmse}")
+# # linear Regression 
+# lin_reg=LinearRegression()
+# lin_reg.fit(housing_final,housing_labels)
+# lin_pre=lin_reg.predict(housing_final)
+# # print(lin_pre[:5])
+# lin_rmse=root_mean_squared_error(housing_labels,lin_pre)
+# print(f"The root mean square error from linear regression model {lin_rmse}")
 
 
 # DecisionTreeRegressor
-DecisionTree_reg=DecisionTreeRegressor()
-DecisionTree_reg.fit(housing_final,housing_labels)
-DecisionTree_pre=DecisionTree_reg.predict(housing_final)
+# DecisionTree_reg=DecisionTreeRegressor()
+# DecisionTree_reg.fit(housing_final,housing_labels)
+# DecisionTree_pre=DecisionTree_reg.predict(housing_final)
 # print(DecisionTree_pre[:5])
-DecisionTree_rmse=root_mean_squared_error(housing_labels,DecisionTree_pre)
+# DecisionTree_rmse=root_mean_squared_error(housing_labels,DecisionTree_pre)
+# print(f"The root mean square error from decisiontree regression model {DecisionTree_rmse}")
+
+
+DecisionTree_reg=DecisionTreeRegressor()
+# DecisionTree_reg.fit(housing_final,housing_labels)
+# DecisionTree_pre=DecisionTree_reg.predict(housing_final)
+# print(DecisionTree_pre[:5])
+DecisionTree_rmse=-cross_val_score(DecisionTree_reg,housing_final,housing_labels,scoring="neg_root_mean_squared_error",cv=10)
 print(f"The root mean square error from decisiontree regression model {DecisionTree_rmse}")
+print("Average RMSE:", DecisionTree_rmse.mean())
+print(pd.Series(DecisionTree_rmse).describe())
+
 
 
 # RandomForestRegressor
-RandonForest_reg=RandomForestRegressor()
-RandonForest_reg.fit(housing_final,housing_labels)
-RandonForest_pre=RandonForest_reg.predict(housing_final)
-# print(RandonForest_pre[:5])
-RandonForest_rmse=root_mean_squared_error(housing_labels,RandonForest_pre)
-print(f"The root mean square error from RandonForest regression model {RandonForest_rmse}")
+# RandonForest_reg=RandomForestRegressor()
+# RandonForest_reg.fit(housing_final,housing_labels)
+# RandonForest_pre=RandonForest_reg.predict(housing_final)
+# # print(RandonForest_pre[:5])
+# RandonForest_rmse=root_mean_squared_error(housing_labels,RandonForest_pre)
+# print(f"The root mean square error from RandonForest regression model {RandonForest_rmse}")
 
 
 

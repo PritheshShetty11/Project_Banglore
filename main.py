@@ -101,5 +101,13 @@ print("Average RMSE of decision tree regression:", DecisionTree_rmse.mean())
 # RandonForest_rmse=root_mean_squared_error(housing_labels,RandonForest_pre)
 # print(f"The root mean square error from RandonForest regression model {RandonForest_rmse}")
 
-
+# RandomForestRegressor cross validation
+RandonForest_reg=RandomForestRegressor()
+# RandonForest_reg.fit(housing_final,housing_labels)
+# RandonForest_pre=RandonForest_reg.predict(housing_final)
+# print(RandonForest_pre[:5])
+RandonForest_rmse=-cross_val_score(RandonForest_reg,housing_final,housing_labels,scoring="neg_root_mean_squared_error",cv=10)
+# print(f"The root mean square error from RandonForest regression model {RandonForest_rmse}")
+print("the mean of random forest regressor is ",RandonForest_rmse.mean())
+# print(pd.Series(RandonForest_rmse).describe())
 

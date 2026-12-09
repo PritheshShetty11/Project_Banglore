@@ -61,6 +61,18 @@ housing_final=full_pipeline.fit_transform(housing)
 # print(f"The root mean square error from linear regression model {lin_rmse}")
 
 
+# linear Regression cross validation
+lin_reg=LinearRegression()
+# lin_reg.fit(housing_final,housing_labels)
+# lin_pre=lin_reg.predict(housing_final)
+# print(lin_pre[:5])
+lin_rmse=-cross_val_score(lin_reg,housing_final,housing_labels,scoring="neg_root_mean_squared_error",cv=10)
+# print(f"The root mean square error from linear regression model {lin_rmse}")
+print("The mean of the linear regression is ",lin_rmse.mean())
+# print(pd.Series(lin_rmse).describe())
+
+
+
 # DecisionTreeRegressor
 # DecisionTree_reg=DecisionTreeRegressor()
 # DecisionTree_reg.fit(housing_final,housing_labels)
@@ -69,15 +81,15 @@ housing_final=full_pipeline.fit_transform(housing)
 # DecisionTree_rmse=root_mean_squared_error(housing_labels,DecisionTree_pre)
 # print(f"The root mean square error from decisiontree regression model {DecisionTree_rmse}")
 
-
+# cross validation on decision tree
 DecisionTree_reg=DecisionTreeRegressor()
 # DecisionTree_reg.fit(housing_final,housing_labels)
 # DecisionTree_pre=DecisionTree_reg.predict(housing_final)
 # print(DecisionTree_pre[:5])
 DecisionTree_rmse=-cross_val_score(DecisionTree_reg,housing_final,housing_labels,scoring="neg_root_mean_squared_error",cv=10)
-print(f"The root mean square error from decisiontree regression model {DecisionTree_rmse}")
-print("Average RMSE:", DecisionTree_rmse.mean())
-print(pd.Series(DecisionTree_rmse).describe())
+# print(f"The root mean square error from decisiontree regression model {DecisionTree_rmse}")
+print("Average RMSE of decision tree regression:", DecisionTree_rmse.mean())
+# print(pd.Series(DecisionTree_rmse).describe())
 
 
 

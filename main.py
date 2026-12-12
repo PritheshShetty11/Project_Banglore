@@ -58,9 +58,10 @@ if not os.path.exists("MODEL_FILE"):
     pipeline=build_pipeline(nums_housing,cat_housing)
     housing_final=pipeline.fit_transform(housing_features)
     # print(housing_final)
+    model=RandomForestRegressor()
+    model.fit(housing_final,housing_labels)
+    joblib.dump(model,MODEL_FILE)
+    joblib.dump(pipeline,PIPELINE_FILE)
+    print("MOdel and pipeline pickle file is created")
 
 
-
-# housing_final=
-# full_pipeline.fit_transform(housing)
-# print(type(housing_final))

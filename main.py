@@ -12,8 +12,9 @@ from sklearn.ensemble import RandomForestRegressor
 
 MODEL_FILE="model.pkl"
 PIPELINE_FILE="pipeline.pkl"
-
-
+# print("Current directory:", os.getcwd())
+# print("Model exists:", os.path.exists(MODEL_FILE))
+# print("Pipeline exists:", os.path.exists(PIPELINE_FILE))
 
 
 def build_pipeline(nums,cat):
@@ -34,7 +35,8 @@ def build_pipeline(nums,cat):
 
 
 
-if not os.path.exists("MODEL_FILE"):
+if not os.path.exists(MODEL_FILE):
+   
     df=pd.read_csv("housing.csv")
     # print(df.head())
     df["Income_cat"]=pd.cut(df["median_income"],bins=[0,1.5,3.0,4.5,6.0,np.inf],labels=[1,2,3,4,5])
@@ -42,7 +44,7 @@ if not os.path.exists("MODEL_FILE"):
     for train,test in split.split(df,df["Income_cat"]):
         # strat_train=train it returns the row numbers
         strat_train=df.loc[train].drop("Income_cat",axis=1)
-        strat_test=df.loc[test].drop("Income_cat",axis=1)
+        strat_test=df.loc[test].drop("Income_cat",axis=1).to_csv("input.csv",index=False)
     # print(strat_train.head())
     housing=strat_train.copy()
 
@@ -62,6 +64,24 @@ if not os.path.exists("MODEL_FILE"):
     model.fit(housing_final,housing_labels)
     joblib.dump(model,MODEL_FILE)
     joblib.dump(pipeline,PIPELINE_FILE)
-    print("MOdel and pipeline pickle file is created")
+    print("Model and pipeline pickle file is created")
+else:
+    model=joblib.load(MODEL_FILE)
+    pipeline=joblib.load(PIPELINE_FILE)
+    # print(pipeline)
+    input_data=pd.read_csv("input.csv")
+    # print(input_data)
+    transform_input=pipeline.transform(input_data)
+    # print(transform_input)
+    predictions=model.predict(transform_input)
+    # print(predictions)
+    input_data["median_house_value"] = predictions
+    # print(input_data.head())
+    input_data.to_csv("output.csv",index=False)
+    print("Complete")
+    
+
+
+
 
 
